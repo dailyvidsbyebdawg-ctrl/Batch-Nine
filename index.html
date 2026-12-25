@@ -30,6 +30,7 @@ button.go{background:var(--red);color:#1d0c10;font-weight:700}
 @media(min-aspect-ratio:7/10){#title .t{top:4%}#title h1 br{display:none}#title h1{font-size:min(110px,17vh)}}
 #title .t{position:absolute;left:0;right:0;top:7%;text-align:center;padding:0 16px}#title h1{font-size:clamp(76px,23vw,132px);line-height:.8;color:#fff2df;letter-spacing:-.01em}#title .t p{margin-top:12px;font-weight:600;font-size:17px;color:#46162c}
 @keyframes bob{50%{transform:translateY(2.2px)}}@keyframes fly{0%{transform:translate(-190px,30px)}100%{transform:translate(560px,-50px)}}@keyframes rise{from{opacity:0;transform:translateY(10px)}}.hb{animation:bob 4s ease-in-out infinite}#ship{animation:fly 34s linear infinite;animation-delay:-9s}.scr .in{animation:rise .22s ease-out}
+#tcv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s;touch-action:none}#tcv.in3{opacity:1}#title.live{background:linear-gradient(#2a1040,#a8323c 34%,#f0603c 52%,#d99a70 58%,#c98a62)}#title.live svg.art{display:none}#title.live .t{top:4.8%}#title.live h1{text-shadow:0 3px 0 #2a104055,0 4px 26px #2a1040b0}#title.live .t p{color:#ffe9d2;text-shadow:0 1px 10px #2a1040}@media(min-aspect-ratio:7/10){#title.live .t{top:50%;transform:translateY(-78%);left:4%;right:auto;text-align:left;padding:0}#title.live h1 br{display:inline}#title.live h1{font-size:min(150px,25vh)}#title.live .b{right:auto;left:4%;padding:0 0 6%;justify-items:start}#title.live .b button{width:auto;min-width:130px;padding:10px 18px}#title.live .t p{color:#3a1230;text-shadow:none}}
 #title .b{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 26px;display:grid;gap:10px;justify-items:center}#title .b button{width:min(340px,100%)}#title .go{font-size:21px;min-height:58px}@media(max-height:480px){#title .b{display:flex;justify-content:center;padding-bottom:14px}#title .b button{width:230px;min-height:52px}}
 </style>
 <section id="title" class="scr">
@@ -39,6 +40,7 @@ button.go{background:var(--red);color:#1d0c10;font-weight:700}
 <g transform="translate(6 62)"><g id="ship"><g fill="#5a1f3c"><path d="M22 292l78-16 44 6 24 10-26 9-60 5-34 13-8-13z"/><path d="M66 279l12-19 15 1 5 16z"/></g><path d="M22 292l78-16 44 6-70 8z" fill="#8a3350"/><path d="M2 299l22-6v10z" fill="#ffe0a0"/></g></g>
 <use href="#mt" x="-400"/><use href="#mt" x="-800"/><use href="#mt" x="400"/><use href="#mt" x="800"/><g id="mt"><path d="M0 470l40-52h52l22 40 38 8 30-66h64l26 62 40-6 28-36h60v220H0z" fill="#a83c50"/><path d="M182 400h64l26 62h-40z" fill="#c4535a"/><path d="M0 540l70-34 60 22 82-30 90 34 98-30v160H0z" fill="#74294a"/></g>
 <rect x="-1500" y="590" width="3400" height="210" fill="url(#gd)"/><g id="heroes"></g></svg>
+<canvas id="tcv" aria-hidden="true"></canvas>
 <div class="t"><h1>Batch <br>Nine</h1><p>Four brothers. One door at a time.</p></div>
 <div class="b"><button class="go" id="resume" hidden>Resume mission</button><button class="go" id="play">Play</button><button id="toCon">Contracts</button></div>
 </section>

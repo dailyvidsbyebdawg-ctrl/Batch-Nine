@@ -122,6 +122,18 @@ const Scenes = (() => {
       [3.8, (t, k) => { sc(t, { x: 1.05, y: 0, r: .3 }); const u = E(t / 1.3); u < 1 ? rise(t, -1.2 + u * 1.2, .3 - u * .3) : troop(C, 0, M4.id(), t < 2.6 ? { ...MOVE.idle(t, 0), hold: null, handL: [.05, .22, .3], handR: [-.02 + Math.sin(t * 9) * .02, .28, .3], head: [.35, 0, 0] } : { ...MOVE.crouch(t, 0), hip: [0, .74, 0], hold: 'ready' }); return V(set, [1.5 - k * .4, 1.25, 2.9], [0, .95, 0], .66, { ...base, focus: [0, .8, 0], span: 3, lights: L1 }); }],
       [3.4, (t, k) => { sc(t, { x: 1.05, y: 0, r: .3 }); const d = t * 1.5; march(C, 0, -.6, .3 + d, .06, d, .25, 'ready', { pose: { hip: [0, .72, 0], chest: [.24, 0, 0], head: [-.3, 0, 0] } }); return V(set, [.7, 1.55, -3.2 + k * 1.8], [-.2, 1.1, 8], .72, { ...base, focus: [-.4, 1, 1 + d], span: 4, lights: L1 }); }]]; };
   // widen the lens on narrow screens so nothing important falls off the sides
+  // ---- the title: the squad on a dune at sunset, their ship behind them with the ramp down. Upright and sideways are framed apart
+  const TSET = { ...SET.dusk, bg: { top: '#2a1040', hor: '#f0603c', bot: '#5a2030', cloud: .5, sun: .7 }, sun: [.8, .2, .3], sunC: [2.7, 1.25, .68], sky: [.27, .2, .38], gnd: [.26, .11, .12], fogC: '#c2523f', fog: [.0078, 0, .02, 24], rim: [1.25, .5, .34], exp: .92 };
+  const STAND = [[.34, -7.15, -.1, 'ready', [-.02, .02, 0]], [-.52, -6.6, .14, 'port', [.02, -.1, .05]], [-1.13, -5.5, .26, 'high', [0, .2, 0]], [1.16, -5.7, -.3, 'port', [.04, -.22, 0]]];
+  const title = (L, t, asp) => { const C = { L, n: L.length, t, o: {} }, wide = asp > 1, y0 = DUNE(0, 0), sw = Math.sin(t * .11), S = [wide ? -.9 : -.1, y0 - .02, wide ? 3.4 : 5.2], PP = wide ? [70, 104, 330] : [-50, 172, 330], PR = wide ? 34 : 37;
+    A('dunes'); A('mesas'); A('refinery', M4.trs([-26, -2, 96])); R.add(PLACE.planet('#e08a62'), M4.trs(PP, [.3, 0, .35], [PR, PR, PR])); R.add(PLACE.ring(), M4.trs(PP, [.3, 0, .46], [PR, PR, PR]));
+    VEH.ship(M4.trs(S, [0, wide ? .3 : .16, 0]), { t, ramp: 1, thrust: .34 + .05 * Math.sin(t * 7), lamp: '#ffc98a' });
+    { const u = ((t + 9) % 41) / 15; if (u < 1) { const k = u; VEH.ship(M4.trs([-95 + k * 190, 40 + Math.sin(k * 3) * 6, 120], [.1, Math.PI / 2, -.12]), { t, tilt: .9, ramp: 0 }); } }
+    for (const s of [1, -1]) puff([S[0] + 3.5 * s, y0, S[2]], t, { n: 16, v: 3.2, r: 1.0, c: [.85, .5, .36], a: .3, life: 3.4, s: s + 3, stag: 3.4 });
+    for (let i = 0; i < 46; i++) { const q = (hsh(i) + t * (.05 + hsh(i, 4) * .07)) % 1, z = -9 + hsh(i, 2) * 12; R.spark([8 - q * 16, y0 + .08 + hsh(i, 3) * 1.5 + Math.sin(t * 1.4 + i) * .1, z], .02 + hsh(i, 5) * .022, [1.5, .85, .5], .5 * Math.sin(q * 3.14), 0); }
+    for (let i = 0; i < C.n; i++) { const [x, z, yaw, hold, head] = STAND[i], g = DUNE(x, z), look = Math.sin(t * .23 + i * 1.9) * .16; troop(C, i, M4.trs([x * (wide ? i == 2 ? 1.72 : 1.3 : 1), g, z], [0, Math.PI + yaw, 0]), { ...MOVE.idle(t + i * 1.7, i), hold, wind: .8, head: [head[0], head[1] + look, head[2]] }, { shield: false }); }
+    const e = wide ? [1.15 + sw * .3, y0 + .98, -11.9] : [sw * .26, y0 + 1.0, -12.4], a = wide ? [1.72, y0 + 1.36, -4] : [0, y0 + 1.62, -4];
+    return { ...TSET, eye: e, at: a, fov: wide ? .6 : .84, focus: [0, y0 + 1, -5], span: 6.5, time: t, line: 1.5, lights: [{ p: [S[0], y0 + 2.4, S[2] - 2.6], c: [2.6, 1.5, .8], r: 6.5 }] }; };
   const fit = (v, asp) => { const k = Math.max(1, Math.min(1.62, 1.22 / asp)); return { ...v, fov: 2 * Math.atan(Math.tan(v.fov / 2) * k) }; };
-  return { ...K, fit, sits };
+  return { ...K, fit, sits, title };
 })();
